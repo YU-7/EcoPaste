@@ -11,5 +11,11 @@ links = "tauri-plugin-eco-autostart"
 tauri.workspace = true
 serde.workspace = true
 
+[target.'cfg(target_os = "linux")'.dependencies]
+dirs = "5.0"
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tauri-plugin-autostart = "2"
+
 [build-dependencies]
 tauri-plugin.workspace = true
